@@ -158,12 +158,13 @@ def main():
     d.text((52, 326), "$49,752 · down 7.4% · first since Aug 2024", font=font(F_BOLD, 23), fill=NAVY)
     d.text((52, 354), "Quantum warning shakes crypto · Fear 3/100", font=font(F_REG, 22), fill=INK)
     # big stat chips
-    chips = [("−19% / week", ""), (">60% off peak", ""), ("Fix: Jan 2027", "")]
+    chips = [("−19% / week", ""), (">60% off peak", ""), ("PQ plan: Jan 2027", "")]
     cx = 52
     for big, _small in chips:
-        wch = 172
+        fch = font(F_BOLD, 19)
+        wch = int(d.textlength(big, font=fch)) + 26
         rrect(d, [cx, 384, cx+wch, 406], 8, fill=NAVY)
-        centered(d, cx+wch/2, 387, big, font(F_BOLD, 19), YELLOW)
+        centered(d, cx+wch/2, 387, big, fch, YELLOW)
         cx += wch + 10
     draw_hero_art(d, 632, 184, 988, 400)
 
@@ -171,10 +172,10 @@ def main():
     cards = [
         ("AFRICA · VOTE TODAY", "GAMBIA VOTES", "1.15M voters · 1,773 stations. Marble ballots.", "Barrow seeks 3rd term", icon_ballot, ORANGE),
         ("ASIA-PACIFIC", "PAPUA TOLL: 62", "62 dead, 69 hurt, 11,000+ displaced.", "Wamena: 39 deaths", icon_pin_flame, RED),
-        ("MIDDLE EAST", "GAZA FLOODS", "20,000+ tents flooded. Boy, 5, drowns.", "Near Khan Younis", icon_tent_rain, TEAL),
+        ("MIDDLE EAST", "GAZA FLOODS", "20,000+ tents flooded. 5-year-old drowned.", "Near Khan Younis", icon_tent_rain, TEAL),
         ("AMERICAS", "HAVANA PLANE", "Leaflets over capital; jet scrambles.", "Cuba: “provocation”", icon_plane, NAVY2),
         ("CLIMATE", "RECORD EL NIÑO", "Strongest since 1950. Pacific +3.6°C.", "49M face food risk", icon_thermo, RED),
-        ("EUROPE · WAR", "KYIV BRACES", "Drones kill 9–10 in Kyiv. More IRIS-T pledged.", "Germany pledges aid", icon_shield, NAVY2),
+        ("EUROPE · WAR", "KYIV BRACES", "Embassy quarter hit. More IRIS-T pledged.", "Ambassador summoned", icon_shield, NAVY2),
     ]
     gx, gy = 22, 424
     cw, ch, gap = 320, 178, 10
@@ -201,7 +202,7 @@ def main():
     ay = 882
     rrect(d, [22, ay, 1002, ay+54], 12, fill=(255, 243, 214), outline=ORANGE, width=2)
     centered(d, W/2, ay+5, "ALSO TODAY", font(F_BOLD, 17), RED)
-    centered(d, W/2, ay+26, "Soil Day · Volunteer Day · Boxing congress, Istanbul · Kim in China", font(F_BOLD, 20), NAVY)
+    centered(d, W/2, ay+26, "Soil Day · Volunteer Day · Boxing congress, Istanbul · Kim wraps China visit", font(F_BOLD, 20), NAVY)
 
     # Footer
     fy = 944
